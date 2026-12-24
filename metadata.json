@@ -1,0 +1,6 @@
+{
+  "name": "Taman Ceria",
+  "description": "Permainan pendidikan interaktif untuk anak-anak dengan animasi lucu: belajar berhitung, huruf, warna, bentuk, dan pola bersama Bobi si Kelinci.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

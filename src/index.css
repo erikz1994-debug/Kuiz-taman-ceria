@@ -1,0 +1,456 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, system-ui, sans-serif;
+
+  --color-meadow-cream: #fffdf5;
+  --color-meadow-ink: #2b3a22;
+  --color-meadow-soft: #5c6e4e;
+  --color-meadow-leaf: #4e9a45;
+  --color-meadow-berry: #e85d56;
+  --color-meadow-honey: #f5a623;
+  --color-meadow-sky: #3fa2d6;
+  --color-meadow-wood: #8b5a2b;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    color: var(--color-meadow-ink);
+    background-color: #eef7e8;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile storybook button shadow */
+.toy-shadow {
+  box-shadow: 0 5px 0 rgba(43, 58, 34, 0.14), 0 10px 22px rgba(43, 58, 34, 0.1);
+}
+
+.toy-btn {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), opacity 140ms ease, filter 140ms ease;
+}
+
+.toy-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.toy-btn:active:not(:disabled) {
+  transform: translateY(3px) scale(0.97);
+}
+
+.toy-btn-primary {
+  box-shadow: 0 5px 0 #c9413b, 0 12px 24px rgba(232, 93, 86, 0.28);
+}
+
+.toy-btn-green {
+  box-shadow: 0 5px 0 #35732e, 0 10px 20px rgba(78, 154, 69, 0.26);
+}
+
+.toy-btn-honey {
+  box-shadow: 0 5px 0 #c47e0e, 0 10px 20px rgba(245, 166, 35, 0.26);
+}
+
+.toy-btn-sky {
+  box-shadow: 0 5px 0 #2678a6, 0 10px 20px rgba(63, 162, 214, 0.25);
+}
+
+.toy-btn-cream {
+  box-shadow: 0 4px 0 rgba(139, 90, 43, 0.18), 0 8px 18px rgba(43, 58, 34, 0.08);
+}
+
+/* Compositor-only cute character & world animations */
+@keyframes float-idle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes hop-joy {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  18% {
+    transform: translateY(3px) scale(1.08, 0.92);
+  }
+  42% {
+    transform: translateY(-22px) scale(0.93, 1.09);
+  }
+  65% {
+    transform: translateY(0px) scale(1.09, 0.91);
+  }
+  82% {
+    transform: translateY(-7px) scale(0.98, 1.03);
+  }
+}
+
+@keyframes ear-twitch-left {
+  0%, 82%, 100% {
+    transform: rotate(0deg);
+  }
+  87% {
+    transform: rotate(-10deg);
+  }
+  92% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes ear-twitch-right {
+  0%, 84%, 100% {
+    transform: rotate(0deg);
+  }
+  89% {
+    transform: rotate(11deg);
+  }
+  95% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes cute-blink {
+  0%, 44%, 48%, 100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes wave-arm {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes wiggle-soft {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes gentle-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px) rotate(-2deg);
+  }
+  40% {
+    transform: translateX(7px) rotate(2deg);
+  }
+  60% {
+    transform: translateX(-5px) rotate(-1deg);
+  }
+  80% {
+    transform: translateX(4px) rotate(1deg);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) translateY(14px);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fruit-count-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.22) translateY(-10px) rotate(-6deg);
+  }
+  75% {
+    transform: scale(0.95) translateY(2px) rotate(3deg);
+  }
+  100% {
+    transform: scale(1.04) translateY(0);
+  }
+}
+
+@keyframes hint-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-9px) scale(1.06);
+  }
+}
+
+@keyframes cloud-drift-slow {
+  0% {
+    transform: translateX(-4%);
+  }
+  50% {
+    transform: translateX(4%);
+  }
+  100% {
+    transform: translateX(-4%);
+  }
+}
+
+@keyframes butterfly-glide {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(36px, -22px) rotate(6deg);
+  }
+  50% {
+    transform: translate(78px, 6px) rotate(-4deg);
+  }
+  75% {
+    transform: translate(32px, -16px) rotate(5deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes wing-flap {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.35);
+  }
+}
+
+@keyframes smoke-puff {
+  0% {
+    opacity: 0.9;
+    transform: translate(0, 0) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-24px, -36px) scale(1.5);
+  }
+}
+
+@keyframes train-chug-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes train-depart {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-10px);
+  }
+  100% {
+    transform: translateX(140px);
+    opacity: 0;
+  }
+}
+
+@keyframes wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes confetti-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.4);
+  }
+}
+
+@keyframes star-award {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-35deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.22) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes backdrop-breathe {
+  0%, 100% {
+    transform: scale(1.01);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes sway-flower {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.anim-float {
+  animation: float-idle 3.2s ease-in-out infinite;
+}
+
+.anim-hop {
+  animation: hop-joy 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-ear-left {
+  transform-origin: 42% 38%;
+  animation: ear-twitch-left 4.8s ease-in-out infinite;
+}
+
+.anim-ear-right {
+  transform-origin: 58% 38%;
+  animation: ear-twitch-right 5.4s ease-in-out infinite;
+}
+
+.anim-blink {
+  transform-origin: center;
+  animation: cute-blink 4.2s ease-in-out infinite;
+}
+
+.anim-wave {
+  transform-origin: 20% 70%;
+  animation: wave-arm 0.9s ease-in-out infinite;
+}
+
+.anim-wiggle {
+  animation: wiggle-soft 2.4s ease-in-out infinite;
+}
+
+.anim-shake {
+  animation: gentle-shake 0.48s ease-in-out;
+}
+
+.anim-pop-in {
+  animation: pop-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-fruit-pop {
+  animation: fruit-count-pop 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-hint {
+  animation: hint-bounce 0.85s ease-in-out infinite;
+}
+
+.anim-cloud {
+  animation: cloud-drift-slow 24s ease-in-out infinite;
+}
+
+.anim-butterfly {
+  animation: butterfly-glide 14s ease-in-out infinite;
+}
+
+.anim-wing {
+  transform-origin: center;
+  animation: wing-flap 0.24s ease-in-out infinite;
+}
+
+.anim-smoke-1 {
+  animation: smoke-puff 2s ease-out infinite;
+}
+
+.anim-smoke-2 {
+  animation: smoke-puff 2s ease-out 0.65s infinite;
+}
+
+.anim-smoke-3 {
+  animation: smoke-puff 2s ease-out 1.3s infinite;
+}
+
+.anim-train-bob {
+  animation: train-chug-bob 0.55s ease-in-out infinite;
+}
+
+.anim-train-depart {
+  animation: train-depart 0.95s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.anim-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheel-spin 1.8s linear infinite;
+}
+
+.anim-backdrop {
+  animation: backdrop-breathe 26s ease-in-out infinite;
+}
+
+.anim-sway {
+  transform-origin: bottom center;
+  animation: sway-flower 3.6s ease-in-out infinite;
+}
+
+.anim-confetti {
+  animation: confetti-fly 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-star-award {
+  animation: star-award 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-ear-left,
+  .anim-ear-right,
+  .anim-blink,
+  .anim-wave,
+  .anim-wiggle,
+  .anim-cloud,
+  .anim-butterfly,
+  .anim-wing,
+  .anim-smoke-1,
+  .anim-smoke-2,
+  .anim-smoke-3,
+  .anim-train-bob,
+  .anim-wheel,
+  .anim-backdrop,
+  .anim-sway,
+  .anim-hint {
+    animation: none !important;
+  }
+}
